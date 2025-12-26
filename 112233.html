@@ -1,0 +1,4068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>演唱会订单管理系统 - SealChen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        h1 i {
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            min-height: 800px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            min-width: 420px;
+            padding: 25px;
+            background-color: #f9fafc;
+            border-right: 1px solid #eaeaea;
+        }
+        
+        .right-panel {
+            flex: 2;
+            min-width: 750px;
+            padding: 25px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: #3498db;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #ecf0f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+            transform: translateY(-1px);
+        }
+        
+        /* =============== 观演人表单样式 =============== */
+        .person-fields {
+            background-color: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .person-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eaeaea;
+        }
+        
+        .person-header h4 {
+            color: #2c3e50;
+            font-size: 15px;
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .remove-person-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+        }
+        
+        .remove-person-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .person-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .add-person-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        /* 票面信息和代拍类型的grid布局 */
+        .ticket-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        /* =============== Toast消息样式 =============== */
+        .toast-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            min-width: 300px;
+            max-width: 400px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            border-left: 4px solid #3498db;
+            font-size: 14px;
+        }
+        
+        .toast-success {
+            border-left-color: #2ecc71;
+        }
+        
+        .toast-error {
+            border-left-color: #e74c3c;
+        }
+        
+        .toast-warning {
+            border-left-color: #f39c12;
+        }
+        
+        .toast-info {
+            border-left-color: #3498db;
+        }
+        
+        .toast-message button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #999;
+            cursor: pointer;
+            padding: 0;
+            margin-left: 15px;
+        }
+        
+        .toast-message button:hover {
+            color: #333;
+        }
+        
+        /* 其他样式保持不变... */
+        
+        .search-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            font-size: 14px;
+        }
+        
+        .search-box button {
+            flex: 0 0 auto;
+            padding: 12px 20px;
+        }
+        
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .status-filters {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .status-filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+        
+        .status-filter-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .status-filter-btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        /* =============== 优化表格样式 =============== */
+        .table-container {
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eaeaea;
+            white-space: nowrap;
+        }
+        
+        th {
+            background-color: #f2f6fa;
+            font-weight: 700;
+            color: #2c3e50;
+            position: sticky;
+            top: 0;
+            border-bottom: 2px solid #3498db;
+            font-size: 13px;
+        }
+        
+        tr {
+            transition: background-color 0.2s;
+        }
+        
+        tr:hover {
+            background-color: #f8fafd;
+        }
+        
+        tr.clickable-row {
+            cursor: pointer;
+        }
+        
+        tr.clickable-row:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fef3e9;
+            color: #e67e22;
+        }
+        
+        .status-completed {
+            background-color: #e8f7ee;
+            color: #27ae60;
+        }
+        
+        /* 操作列优化 */
+        .actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            min-width: 160px;
+        }
+        
+        .action-btn {
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 11px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 55px;
+            justify-content: center;
+            font-weight: 500;
+        }
+        
+        .edit-btn {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .verify-btn {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .view-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn i {
+            font-size: 10px;
+        }
+        
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+            font-style: italic;
+            background-color: #f9fafc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+            background-color: #f9fafc;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .verification-log {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #eaeaea;
+        }
+        
+        .log-item {
+            padding: 10px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 13px;
+        }
+        
+        .log-item:last-child {
+            border-bottom: none;
+        }
+        
+        .log-time {
+            color: #7f8c8d;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .log-action {
+            font-weight: 600;
+        }
+        
+        .log-verified {
+            color: #27ae60;
+        }
+        
+        .paste-section {
+            background-color: #e8f4fc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 1px dashed #3498db;
+        }
+        
+        .paste-textarea {
+            min-height: 150px;
+            font-family: monospace;
+            font-size: 13px;
+            margin-bottom: 15px;
+            background-color: white;
+            resize: vertical;
+        }
+        
+        .paste-hint {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+        
+        .paste-preview {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+        
+        .paste-result-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .paste-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            width: 120px;
+            color: #555;
+            font-size: 13px;
+        }
+        
+        .result-value {
+            flex: 1;
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .result-success {
+            color: #27ae60;
+        }
+        
+        .result-error {
+            color: #e74c3c;
+        }
+        
+        .result-warning {
+            color: #f39c12;
+        }
+        
+        .paste-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .paste-hotkey {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #999;
+            background-color: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        
+        .paste-input-container {
+            position: relative;
+        }
+        
+        .ai-recognition-badge {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 10px;
+        }
+        
+        /* 表格单元格优化 */
+        .table-cell-content {
+            display: flex;
+            flex-direction: column;
+            min-height: 50px;
+            justify-content: center;
+        }
+        
+        .cell-main {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2px;
+            font-size: 13px;
+        }
+        
+        .cell-sub {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+        
+        .cell-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+        
+        /* 平台标签样式 */
+        .platform-badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .platform-tmall {
+            background-color: #ff0036;
+            color: white;
+        }
+        
+        .platform-damai {
+            background-color: #ff6b35;
+            color: white;
+        }
+        
+        .platform-fenwando {
+            background-color: #00a0e9;
+            color: white;
+        }
+        
+        .platform-others {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        /* 代拍类型样式 */
+        .agent-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        
+        .agent-dispatch {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .agent-input {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .agent-invitation {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        /* 提交时间样式 */
+        .submit-time {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+        
+        .visitor-names {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+        
+        .visitor-count {
+            font-size: 10px;
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        /* 批量操作按钮 */
+        .batch-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .batch-actions label {
+            margin: 0;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        /* 导出选项样式 */
+        .export-options {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .export-option-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .export-option-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        
+        .export-option-group input[type="radio"] {
+            width: auto;
+        }
+        
+        /* 查看订单模态框样式 */
+        .order-details {
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-title {
+            font-weight: 600;
+            color: #3498db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .detail-item {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            display: inline-block;
+            width: 100px;
+            font-size: 13px;
+        }
+        
+        .detail-value {
+            color: #333;
+            font-size: 13px;
+        }
+        
+        .visitor-details {
+            margin-top: 10px;
+        }
+        
+        .visitor-table {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 13px;
+            border-collapse: collapse;
+        }
+        
+        .visitor-table th {
+            background-color: #f2f6fa;
+            padding: 8px;
+            text-align: left;
+            font-size: 13px;
+        }
+        
+        .visitor-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        
+        .search-results-info {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        
+        /* =============== 新增：分页样式 =============== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px 0;
+            border-top: 1px solid #eaeaea;
+            background-color: #f9fafc;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .pagination-info {
+            margin: 0 20px;
+            font-size: 13px;
+            color: #7f8c8d;
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .pagination-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            background-color: white;
+            color: #333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+            min-width: 36px;
+            text-align: center;
+        }
+        
+        .page-btn:hover {
+            background-color: #f0f0f0;
+            border-color: #3498db;
+        }
+        
+        .page-btn.active {
+            background-color: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #f5f5f5;
+        }
+        
+        .page-btn.disabled:hover {
+            background-color: #f5f5f5;
+            border-color: #ddd;
+        }
+        
+        .page-ellipsis {
+            padding: 6px 12px;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        .page-size-selector {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .page-size-selector select {
+            margin-left: 8px;
+            padding: 4px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background-color: white;
+        }
+        
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .table-footer-left {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .table-footer-right {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .jump-to-page {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .jump-to-page input {
+            width: 50px;
+            padding: 4px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .jump-to-page button {
+            padding: 4px 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .jump-to-page button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* =============== 新增：智能学习标签样式 =============== */
+        .ai-learning-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #9b59b6);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        .vocab-management {
+            text-align: center;
+            padding: 10px;
+            margin-top: 15px;
+        }
+        
+        .vocab-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+        
+        .vocab-stat-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .vocab-stat-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .vocab-stat-label {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @media (max-width: 1100px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                border-right: none;
+                border-bottom: 1px solid #eaeaea;
+                min-width: 100%;
+            }
+            
+            .right-panel {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-actions, .search-box, .status-filters, .paste-actions {
+                flex-direction: column;
+            }
+            
+            .search-filters, .person-inputs, .ticket-info, .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+            
+            .actions {
+                flex-direction: column;
+                gap: 5px;
+                min-width: 100px;
+            }
+            
+            .action-btn {
+                min-width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .batch-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-label {
+                width: 80px;
+            }
+            
+            .export-option-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            /* 分页响应式调整 */
+            .pagination {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .table-footer {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .pagination-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-size-selector {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-users"></i> 演唱会订单管理系统 <span class="ai-learning-badge">SealChen</span></h1>
+            <p class="subtitle">支持智能学习 | 自动词库扩展 | 合作共赢 | 🛰Sealchen</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalRecords">0</div>
+                <div class="stat-label">总订单数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalVisitors">0</div>
+                <div class="stat-label">总观演人数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="pendingOrders">0</div>
+                <div class="stat-label">待核销</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="verifiedOrders">0</div>
+                <div class="stat-label">已核销</div>
+            </div>
+        </div>
+        
+        <!-- 词库统计 -->
+        <div class="vocab-management">
+            <div class="vocab-stats">
+                <div class="vocab-stat-item">
+                    <div class="vocab-stat-number" id="starCount">0</div>
+                    <div class="vocab-stat-label">明星词库</div>
+                </div>
+                <div class="vocab-stat-item">
+                    <div class="vocab-stat-number" id="cityCount">0</div>
+                    <div class="vocab-stat-label">城市词库</div>
+                </div>
+            </div>
+            <button type="button" id="manageVocabBtn" class="btn-secondary" style="font-size: 12px;">
+                <i class="fas fa-brain"></i> 管理智能词库
+            </button>
+        </div>
+        
+        <div class="main-content">
+            <div class="left-panel">
+                <h2><i class="fas fa-edit"></i> 演唱会订单信息</h2>
+                
+                <div class="paste-section">
+                    <h3><i class="fas fa-robot"></i> 智能识别 <span class="ai-recognition-badge">支持多位观演人</span></h3>
+                    <p class="paste-hint">粘贴业务聊天记录或订单信息，AI将自动识别关键信息<br>
+
+                   
+                    <div class="paste-input-container">
+                        <textarea id="pasteInput" class="paste-textarea" placeholder="可直接粘贴包含明星、城市、日期、票面、平台和观演人信息的聊天记录或订单截图文字"></textarea>
+                        <div class="paste-hotkey">Ctrl+V</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="pasteBtn" class="btn-info"><i class="fas fa-magic"></i> 智能识别</button>
+                        <button type="button" id="autoFillBtn" class="btn-success"><i class="fas fa-bolt"></i> 一键填充</button>
+                        <button type="button" id="testBtn" class="btn-secondary"><i class="fas fa-vial"></i> 测试示例</button>
+                    </div>
+                </div>
+                
+                <form id="concertForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-info-circle"></i> 演出信息</h3>
+                        
+                        <div class="form-group">
+                            <label for="star">明星</label>
+                            <input type="text" id="star" placeholder="例如：周杰伦、林俊杰">
+                        </div>
+                        
+                        <div class="ticket-info">
+                            <div class="form-group">
+                                <label for="city">城市</label>
+                                <input type="text" id="city" placeholder="例如：北京、上海">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date">日期</label>
+                                <input type="date" id="date">
+                            </div>
+                        </div>
+                        
+                        <div class="ticket-info">
+                            <div class="form-group">
+                                <label for="ticketFace">票面价格</label>
+                                <input type="text" id="ticketFace" placeholder="例如：580/680/880/1280">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="platform">平台</label>
+                                <select id="platform">
+                                    <option value="">请选择平台</option>
+                                    <option value="大麦">大麦</option>
+                                    <option value="猫眼">猫眼</option>
+                                    <option value="秀动">秀动</option>
+                                    <option value="票星球">票星球</option>
+                                    <option value="纷玩岛">纷玩岛</option>
+                                    <option value="淘宝">淘宝</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="ticket-info">
+                            <div class="form-group">
+                                <label for="agentType">代拍类型</label>
+                                <select id="agentType">
+                                    <option value="">请选择代拍类型</option>
+                                    <option value="代拍">代拍</option>
+                                    <option value="录入">录入</option>
+                                    <option value="邀请函">邀请函</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="wechat">提交人微信</label>
+                                <input type="text" id="wechat" placeholder="微信昵称或微信号">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="multi-person-section">
+                        <div class="person-header">
+                            <h3><i class="fas fa-user-friends"></i> 观演人信息 <span id="visitorCount" class="visitor-count">1</span></h3>
+                        </div>
+                        
+                        <div id="personContainer">
+                            <!-- 观演人信息将通过JavaScript动态添加 -->
+                        </div>
+                        
+                        <button type="button" id="addPersonBtn" class="btn-secondary add-person-btn">
+                            <i class="fas fa-plus"></i> 添加观演人
+                        </button>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="saveBtn" class="btn-primary"><i class="fas fa-save"></i> 保存订单</button>
+                        <button type="button" id="resetBtn" class="btn-secondary"><i class="fas fa-redo"></i> 重置表单</button>
+                    </div>
+                </form>
+                
+                <div class="verification-log">
+                    <h3><i class="fas fa-history"></i> 最近核销记录</h3>
+                    <div id="verificationLog">
+                        <!-- 核销记录将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="search-section">
+                    <h2><i class="fas fa-search"></i> 订单查询</h2>
+                    
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="搜索明星、城市、观演人或提交人微信...">
+                        <button type="button" id="searchBtn" class="btn-primary"><i class="fas fa-search"></i> 查询</button>
+                    </div>
+                    
+                    <div class="search-filters">
+                        <div>
+                            <label for="searchIdNumber">身份证号码</label>
+                            <input type="text" id="searchIdNumber" placeholder="输入身份证号码查询">
+                        </div>
+                        <div>
+                            <label for="searchPhone">手机号</label>
+                            <input type="text" id="searchPhone" placeholder="输入手机号查询">
+                        </div>
+                        <div>
+                            <label for="searchWechat">提交人微信</label>
+                            <input type="text" id="searchWechat" placeholder="输入微信查询">
+                        </div>
+                    </div>
+                    
+                    <div class="status-filters">
+                        <span>订单状态：</span>
+                        <button class="status-filter-btn active" data-status="all">全部</button>
+                        <button class="status-filter-btn" data-status="pending">待核销</button>
+                        <button class="status-filter-btn" data-status="verified">已核销</button>
+                    </div>
+                    
+                    <!-- 批量操作按钮 -->
+                    <div class="batch-actions">
+                        <div class="btn-group">
+                            <button type="button" id="exportWordBtn" class="btn-success">
+                                <i class="fas fa-file-word"></i> 导出TXT
+                            </button>
+                            
+                            <div class="file-input-wrapper">
+                                <button type="button" class="btn-info">
+                                    <i class="fas fa-file-import"></i> 导入TXT
+                                </button>
+                                <input type="file" id="importWordFile" accept=".doc,.docx,.txt">
+                            </div>
+                        </div>
+                        
+                        <div class="export-options">
+                            <div class="export-option-group">
+                                <label>
+                                    <input type="radio" name="exportScope" value="filtered" checked>
+                                    导出当前筛选结果
+                                </label>
+                                <label>
+                                    <input type="radio" name="exportScope" value="all">
+                                    导出全部订单
+                                </label>
+                            </div>
+                            <div class="export-option-group">
+                                <label>
+                                    <input type="radio" name="exportStatus" value="all" checked>
+                                    全部状态
+                                </label>
+                                <label>
+                                    <input type="radio" name="exportStatus" value="pending">
+                                    只导待核销
+                                </label>
+                                <label>
+                                    <input type="radio" name="exportStatus" value="verified">
+                                    只导已核销
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="searchResultsInfo" class="search-results-info" style="display: none;">
+                        <!-- 搜索结果信息将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+                
+                <h2><i class="fas fa-list"></i> 订单列表 <span style="font-size: 12px; color: #7f8c8d; margin-left: 10px;">单击任意行查看订单详情</span></h2>
+                
+                <div class="table-container">
+                    <table id="concertTable">
+                        <thead>
+                            <tr>
+                                <th width="15%">明星/城市</th>
+                                <th width="18%">观演人</th>
+                                <th width="15%">票面/平台</th>
+                                <th width="10%">日期</th>
+                                <th width="10%">代拍类型</th>
+                                <th width="12%">提交人</th>
+                                <th width="10%">提交时间</th>
+                                <th width="8%">状态</th>
+                                <th width="12%">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- 数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- 新增：表格底部信息 -->
+                    <div class="table-footer">
+                        <div class="table-footer-left">
+                            <div>总计 <span id="totalOrdersCount">0</span> 条订单</div>
+                            <div>每页显示 <span id="currentPageSize">10</span> 条</div>
+                        </div>
+                        <div class="table-footer-right">
+                            <div class="jump-to-page">
+                                跳至 <input type="number" id="jumpPageInput" min="1" value="1">
+                                页 <button id="jumpPageBtn">跳转</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 新增：分页导航 -->
+                    <div class="pagination" id="pagination" style="display: none;">
+                        <div class="pagination-buttons" id="paginationButtons">
+                            <!-- 分页按钮将通过JavaScript动态添加 -->
+                        </div>
+                        <div class="pagination-info" id="paginationInfo">
+                            第 1 页 / 共 1 页
+                        </div>
+                        <div class="page-size-selector">
+                            每页显示：
+                            <select id="pageSizeSelect">
+                                <option value="10">10</option>
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="emptyMessage" class="empty-message">
+                        <i class="fas fa-inbox" style="font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                        <p>暂无演唱会订单，请添加第一条订单</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 SealChen订单管理系统 | 就是这个专属 | 总计 <span id="recordCount">0</span> 条订单</p>
+        </footer>
+    </div>
+
+    <!-- 粘贴识别预览模态框 -->
+    <div class="modal-overlay" id="pastePreviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-check-circle"></i> 智能识别结果</h3>
+                <button class="close-modal" id="closePasteModal">&times;</button>
+            </div>
+            
+            <div id="pastePreviewContent">
+                <!-- 识别结果将通过JavaScript动态添加 -->
+            </div>
+            
+            <div class="paste-actions">
+                <button type="button" id="confirmPasteBtn" class="btn-success"><i class="fas fa-check"></i> 确认并填充</button>
+                <button type="button" id="editManuallyBtn" class="btn-warning"><i class="fas fa-edit"></i> 手动编辑</button>
+                <button type="button" id="cancelPasteBtn" class="btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看订单详情模态框 -->
+    <div class="modal-overlay" id="viewOrderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-file-alt"></i> 订单详情</h3>
+                <button class="close-modal" id="closeViewModal">&times;</button>
+            </div>
+            
+            <div id="orderDetailsContent" class="order-details">
+                <!-- 订单详情将通过JavaScript动态添加 -->
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" id="printOrderBtn" class="btn-info">
+                    <i class="fas fa-print"></i> 打印订单
+                </button>
+                <button type="button" id="closeDetailsBtn" class="btn-secondary">
+                    <i class="fas fa-times"></i> 关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Word导入预览模态框 -->
+    <div class="modal-overlay" id="importPreviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-file-word"></i> Word导入预览</h3>
+                <button class="close-modal" id="closeImportModal">&times;</button>
+            </div>
+            
+            <div id="importPreviewContent" class="order-details">
+                <!-- 导入预览将通过JavaScript动态添加 -->
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" id="confirmImportBtn" class="btn-success">
+                    <i class="fas fa-check"></i> 确认导入
+                </button>
+                <button type="button" id="cancelImportBtn" class="btn-secondary">
+                    <i class="fas fa-times"></i> 取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 词库管理模态框 -->
+    <div class="modal-overlay" id="vocabModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-brain"></i> 智能词库管理</h3>
+                <button class="close-modal" id="closeVocabModal">&times;</button>
+            </div>
+            
+            <div id="vocabContent" class="order-details">
+                <!-- 词库内容将通过JavaScript动态添加 -->
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" id="exportVocabBtn" class="btn-success">
+                    <i class="fas fa-download"></i> 导出词库
+                </button>
+                <button type="button" id="importVocabBtn" class="btn-info">
+                    <i class="fas fa-upload"></i> 导入词库
+                </button>
+                <button type="button" id="resetVocabBtn" class="btn-danger">
+                    <i class="fas fa-trash"></i> 重置词库
+                </button>
+                <button type="button" id="closeVocabBtn" class="btn-secondary">
+                    <i class="fas fa-times"></i> 关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============== 全局变量 ===============
+        let concerts = JSON.parse(localStorage.getItem('concerts')) || [];
+        let verificationLog = JSON.parse(localStorage.getItem('verificationLog')) || [];
+        let editIndex = -1;
+        let currentFilter = 'all';
+        let lastParseResult = null;
+        let personCounter = 1;
+        let currentViewingOrder = null;
+        let currentSearchResults = [];
+        let importPreviewData = [];
+        
+        // =============== 新增：分页相关变量 ===============
+        let currentPage = 1;
+        let pageSize = 10;
+        let totalPages = 1;
+        let currentDisplayData = []; // 当前显示的数据
+        
+        // =============== 增强的百家姓字典 ===============
+        const CHINESE_SURNAMES = [
+            '赵', '钱', '孙', '李', '周', '吴', '郑', '王', '冯', '陈', '褚', '卫', '蒋', '沈', '韩', '杨',
+            '朱', '秦', '尤', '许', '何', '吕', '施', '张', '孔', '曹', '严', '华', '金', '魏', '陶', '姜',
+            '戚', '谢', '邹', '喻', '柏', '水', '窦', '章', '云', '苏', '潘', '葛', '奚', '范', '彭', '郎',
+            '鲁', '韦', '昌', '马', '苗', '凤', '花', '方', '俞', '任', '袁', '柳', '酆', '鲍', '史', '唐',
+            '费', '廉', '岑', '薛', '雷', '贺', '倪', '汤', '滕', '殷', '罗', '毕', '郝', '邬', '安', '常',
+            '乐', '于', '时', '傅', '皮', '卞', '齐', '康', '伍', '余', '元', '卜', '顾', '孟', '平', '黄',
+            '和', '穆', '萧', '尹', '姚', '邵', '湛', '汪', '祁', '毛', '禹', '狄', '米', '贝', '明', '臧',
+            '计', '伏', '成', '戴', '谈', '宋', '茅', '庞', '熊', '纪', '舒', '屈', '项', '祝', '董', '梁',
+            '杜', '阮', '蓝', '闵', '席', '季', '麻', '强', '贾', '路', '娄', '危', '江', '童', '颜', '郭',
+            '梅', '盛', '林', '刁', '钟', '徐', '邱', '骆', '高', '夏', '蔡', '田', '樊', '胡', '凌', '霍',
+            '虞', '万', '支', '柯', '昝', '管', '卢', '莫', '经', '房', '裘', '缪', '干', '解', '应', '宗',
+            '丁', '宣', '贲', '邓', '郁', '单', '杭', '洪', '包', '诸', '左', '石', '崔', '吉', '钮', '龚',
+            '程', '嵇', '邢', '滑', '裴', '陆', '荣', '翁', '荀', '羊', '於', '惠', '甄', '曲', '家', '封',
+            '芮', '羿', '储', '靳', '汲', '斯', '糜', '松', '井', '段', '富', '巫', '乌', '焦', '巴', '弓',
+            '牧', '隗', '山', '谷', '车', '侯', '宓', '斯', '全', '郗', '班', '仰', '秋', '仲', '伊', '宫',
+            '宁', '仇', '栾', '暴', '甘', '钭', '厉', '戎', '祖', '武', '符', '刘', '景', '詹', '束', '龙',
+            '叶', '幸', '司', '韶', '郜', '黎', '蓟', '薄', '印', '宿', '白', '怀', '蒲', '邰', '从', '鄂',
+            '索', '咸', '籍', '赖', '卓', '蔺', '屠', '蒙', '池', '乔', '阴', '鬱', '胥', '能', '苍', '双',
+            '闻', '莘', '党', '翟', '谭', '贡', '劳', '逄', '姬', '申', '扶', '堵', '冉', '宰', '郦', '雍',
+            '郤', '璩', '桑', '桂', '濮', '牛', '寿', '通', '边', '扈', '燕', '冀', '郏', '浦', '尚', '农',
+            '温', '别', '庄', '晏', '柴', '瞿', '阎', '充', '慕', '连', '茹', '习', '宦', '艾', '鱼', '容',
+            '向', '古', '易', '慎', '戈', '廖', '庾', '终', '暨', '居', '衡', '步', '都', '耿', '满', '弘',
+            '匡', '国', '文', '寇', '广', '禄', '阙', '东', '欧', '殳', '沃', '利', '蔚', '越', '夔', '隆',
+            '师', '巩', '厍', '聂', '晁', '勾', '敖', '融', '冷', '訾', '辛', '阚', '那', '简', '饶', '空',
+            '曾', '毋', '沙', '乜', '养', '鞠', '须', '丰', '巢', '关', '蒯', '相', '查', '後', '荆', '红',
+            '游', '竺', '权', '逯', '盖', '益', '桓', '公', '万俟', '司马', '上官', '欧阳',
+            '夏侯', '诸葛', '闻人', '东方', '赫连', '皇甫', '尉迟', '公羊',
+            '澹台', '公冶', '宗政', '濮阳', '淳于', '单于', '太叔', '申屠',
+            '公孙', '仲孙', '轩辕', '令狐', '钟离', '宇文', '长孙', '慕容',
+            '鲜于', '闾丘', '司徒', '司空', '亓官', '司寇', '仉', '斯烨', '子车',
+            '颛孙', '端木', '巫马', '公西', '漆雕', '乐正', '壤驷', '公良',
+            '拓跋', '夹谷', '宰父', '谷梁', '晋', '楚', '闫', '法', '汝', '鄢',
+            '涂', '钦', '段干', '百里', '东郭', '南门', '呼延', '归', '海',
+            '羊舌', '微生', '岳', '帅', '缑', '亢', '况', '后', '有', '琴',
+            '梁丘', '左丘', '东门', '西门', '商', '牟', '佘', '佴', '伯', '赏',
+            '南宫', '墨', '哈', '谯', '笪', '年', '爱', '阳', '佟', '第五', '言', '福'
+        ];
+        
+        // =============== 初始化明星和城市列表 ===============
+        let STAR_LIST = [
+            // 华语男歌手
+            '汪苏泷', '周杰伦', '林俊杰', '陈奕迅', '张学友', '刘德华', '王力宏', 
+            '薛之谦', '李荣浩', '张杰', '毛不易', '华晨宇', '周深', '赵雷',
+            '许嵩', '胡彦斌', '吴青峰', '萧敬腾', '林宥嘉', '汪峰', '朴树',
+            '李健', '胡夏', '郁可唯', '张信哲', '周兴哲', '伍佰', '郑钧',
+            '张震岳', '李宗盛', '罗大佑', '陶喆', '王杰', '齐秦', '崔健',
+            '谢霆锋', '陈小春', '古巨基', '李克勤', '侧田', '方大同', '陈柏宇',
+            
+            // 华语女歌手
+            '张惠妹', '蔡依林', '邓紫棋', '张靓颖', '孙燕姿', '梁静茹', '王菲',
+            '莫文蔚', '田馥甄', '刘若英', '范玮琪', '蔡健雅', '徐佳莹', '容祖儿',
+            '杨丞琳', '王心凌', '萧亚轩', '张韶涵', '金莎', '阿兰', '梓渝',
+            '吉克隽逸', '袁娅维', '黄绮珊', '韩红', '那英', '李宇春', '周笔畅',
+            '尚雯婕', '萨顶顶', '阿朵',
+            
+            // 乐队组合
+            '五月天', '苏打绿', '鱼丁糸', '逃跑计划', '新裤子', '痛仰', '二手玫瑰',
+            '黑豹乐队', 'Beyond', '唐朝乐队', '零点乐队', '羽泉', '凤凰传奇',
+            '筷子兄弟', 'TFBOYS', '时代少年团', 'R1SE', 'INTO1', '硬糖少女303',
+            'THE9', '火箭少女101', 'SNH48',
+            
+            // 台湾歌手
+            '蔡琴', '费玉清', '张雨生', '张宇', '邰正宵', '周传雄', '游鸿明',
+            '黄品源', '伍思凯', '郑智化', '吴克群', '杨宗纬', '林志炫',
+            
+            // 香港歌手
+            '陈慧娴', '叶倩文', '林忆莲', '关淑怡', '王菀之', '卫兰', '郑欣宜',
+            '谢安琪', '卢巧音', '杨千嬅', 'Twins', 'Cookies',
+            
+            // 欧美歌手
+            'Taylor Swift', 'Adele', 'Ed Sheeran', 'Bruno Mars', 'Justin Bieber',
+            'Beyoncé', 'Rihanna', 'Katy Perry', 'Lady Gaga', 'Billie Eilish',
+            'Post Malone', 'The Weeknd', 'Drake', 'Eminem', 'Coldplay',
+            'Maroon 5', 'One Direction', 'Backstreet Boys', 'Westlife',
+            
+            // 日韩歌手
+            'BTS', 'BLACKPINK', 'EXO', 'Twice', 'Red Velvet', 'IU', '泰妍',
+            '宫脇咲良', '中岛美嘉', '滨崎步', '宇多田光', '安室奈美惠',
+            
+            // 内地新生代
+            '小鬼-王琳凯', '尤长靖', '陈立农', '范丞丞', '黄明昊', '朱正廷',
+            '王子异', '王源', '易烊千玺', '王俊凯', '蔡徐坤', '孟美岐',
+            '吴宣仪', '杨超越', '程潇', '周洁琼'
+        ];
+        
+        let CITY_LIST = [
+            // 直辖市
+            '北京', '上海', '天津', '重庆',
+            
+            // 省会城市
+            '广州', '深圳', '成都', '杭州', '南京', '武汉', '西安', '郑州', 
+            '长沙', '合肥', '福州', '厦门', '济南', '青岛', '沈阳', '大连',
+            '长春', '哈尔滨', '石家庄', '太原', '呼和浩特', '南昌', '南宁',
+            '海口', '贵阳', '昆明', '拉萨', '兰州', '西宁', '银川', '乌鲁木齐',
+            
+            // 经济强市
+            '苏州', '无锡', '常州', '宁波', '温州', '绍兴', '金华', '嘉兴',
+            '台州', '湖州', '舟山', '泉州', '漳州', '莆田', '佛山', '东莞',
+            '中山', '珠海', '江门', '惠州', '汕头', '湛江', '茂名', '肇庆',
+            '徐州', '南通', '扬州', '镇江', '泰州', '盐城', '淮安', '连云港',
+            '烟台', '威海', '潍坊', '淄博', '临沂', '济宁', '泰安', '枣庄',
+            '唐山', '保定', '邯郸', '秦皇岛', '廊坊', '沧州', '邢台', '张家口',
+            '大庆', '齐齐哈尔', '吉林', '鞍山', '抚顺', '本溪', '锦州', '营口',
+            '芜湖', '马鞍山', '安庆', '阜阳', '蚌埠', '淮南', '淮北', '铜陵',
+            '九江', '赣州', '上饶', '宜春', '吉安', '抚州', '景德镇', '萍乡',
+            '洛阳', '开封', '新乡', '焦作', '安阳', '南阳', '商丘', '信阳',
+            '襄阳', '宜昌', '荆州', '黄石', '十堰', '孝感', '荆门', '鄂州',
+            '株洲', '湘潭', '衡阳', '邵阳', '岳阳', '常德', '益阳', '郴州',
+            '桂林', '柳州', '北海', '梧州', '钦州', '玉林', '百色', '河池',
+            
+            // 旅游热门城市
+            '三亚', '丽江', '大理', '香格里拉', '张家界', '黄山', '武夷山',
+            '峨眉山', '九寨沟', '敦煌', '吐鲁番', '喀什', '西双版纳', '拉萨',
+            '桂林', '阳朔', '凤凰', '平遥', '乌镇', '周庄', '宏村', '婺源',
+            
+            // 港澳台
+            '香港', '澳门', '台北', '高雄', '台中', '台南', '新北', '桃园',
+            '基隆', '新竹', '嘉义', '宜兰', '花莲', '台东', '澎湖', '金门',
+            '马祖',
+            
+            // 特别添加：诸暨
+            '诸暨'
+        ];
+        
+        // =============== 智能学习相关函数 ===============
+        function addToStarListIfNew(starName) {
+            if (!starName || starName.trim() === '') return false;
+            
+            starName = starName.trim();
+            
+            // 检查是否已经在列表中
+            const alreadyExists = STAR_LIST.some(existingStar => 
+                existingStar === starName || 
+                starName.includes(existingStar) || 
+                existingStar.includes(starName)
+            );
+            
+            if (!alreadyExists) {
+                // 添加到列表开头，方便下次使用
+                STAR_LIST.unshift(starName);
+                console.log(`已添加新明星到列表: ${starName}`);
+                showToast(`智能学习：已收录新明星 "${starName}"`, 'info');
+                
+                // 保存到本地存储
+                saveStarListToLocalStorage();
+                updateVocabStats();
+                return true;
+            }
+            
+            return false;
+        }
+        
+        function addToCityListIfNew(cityName) {
+            if (!cityName || cityName.trim() === '') return false;
+            
+            cityName = cityName.trim();
+            
+            // 检查是否已经在列表中
+            const alreadyExists = CITY_LIST.some(existingCity => 
+                existingCity === cityName || 
+                cityName.includes(existingCity) || 
+                existingCity.includes(cityName)
+            );
+            
+            if (!alreadyExists) {
+                // 添加到列表开头，方便下次使用
+                CITY_LIST.unshift(cityName);
+                console.log(`已添加新城市到列表: ${cityName}`);
+                showToast(`智能学习：已收录新城市 "${cityName}"`, 'info');
+                
+                // 保存到本地存储
+                saveCityListToLocalStorage();
+                updateVocabStats();
+                return true;
+            }
+            
+            return false;
+        }
+        
+        function saveStarListToLocalStorage() {
+            try {
+                localStorage.setItem('customStarList', JSON.stringify(STAR_LIST));
+                console.log('明星列表已保存到本地存储');
+            } catch (e) {
+                console.error('保存明星列表失败:', e);
+            }
+        }
+        
+        function saveCityListToLocalStorage() {
+            try {
+                localStorage.setItem('customCityList', JSON.stringify(CITY_LIST));
+                console.log('城市列表已保存到本地存储');
+            } catch (e) {
+                console.error('保存城市列表失败:', e);
+            }
+        }
+        
+        function loadCustomListsFromStorage() {
+            try {
+                // 加载自定义明星列表
+                const savedStars = localStorage.getItem('customStarList');
+                if (savedStars) {
+                    const customStars = JSON.parse(savedStars);
+                    // 合并到现有列表，避免重复
+                    customStars.forEach(star => {
+                        if (!STAR_LIST.includes(star)) {
+                            STAR_LIST.unshift(star);
+                        }
+                    });
+                    console.log(`从本地存储加载了 ${customStars.length} 个自定义明星`);
+                }
+                
+                // 加载自定义城市列表
+                const savedCities = localStorage.getItem('customCityList');
+                if (savedCities) {
+                    const customCities = JSON.parse(savedCities);
+                    // 合并到现有列表，避免重复
+                    customCities.forEach(city => {
+                        if (!CITY_LIST.includes(city)) {
+                            CITY_LIST.unshift(city);
+                        }
+                    });
+                    console.log(`从本地存储加载了 ${customCities.length} 个自定义城市`);
+                }
+            } catch (e) {
+                console.error('加载自定义列表失败:', e);
+            }
+        }
+        
+        function updateVocabStats() {
+            document.getElementById('starCount').textContent = STAR_LIST.length;
+            document.getElementById('cityCount').textContent = CITY_LIST.length;
+        }
+        
+        function showVocabManagement() {
+            const modal = document.getElementById('vocabModal');
+            const vocabContent = document.getElementById('vocabContent');
+            
+            let html = `
+                <div class="detail-section">
+                    <div class="detail-title"><i class="fas fa-user"></i> 明星词库 (${STAR_LIST.length}个)</div>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+            `;
+            
+            STAR_LIST.slice(0, 60).forEach((star, index) => {
+                html += `
+                    <div style="padding: 5px; border: 1px solid #eee; border-radius: 4px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>${star}</span>
+                        <button onclick="removeFromList('star', '${star}')" style="background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 10px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            if (STAR_LIST.length > 60) {
+                html += `<div style="grid-column: 1 / -1; text-align: center; color: #999; padding: 5px;">... 还有 ${STAR_LIST.length - 60} 个明星</div>`;
+            }
+            
+            html += `
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" id="newStarInput" placeholder="添加新明星" style="flex: 1; padding: 8px; font-size: 12px;">
+                        <button onclick="addNewStar()" style="padding: 8px 12px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            <i class="fas fa-plus"></i> 添加
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title"><i class="fas fa-map-marker-alt"></i> 城市词库 (${CITY_LIST.length}个)</div>
+                    <div style="max-height: 200px; overflow-y: auto; margin-bottom: 15px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+            `;
+            
+            CITY_LIST.slice(0, 60).forEach((city, index) => {
+                html += `
+                    <div style="padding: 5px; border: 1px solid #eee; border-radius: 4px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <span>${city}</span>
+                        <button onclick="removeFromList('city', '${city}')" style="background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 10px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            if (CITY_LIST.length > 60) {
+                html += `<div style="grid-column: 1 / -1; text-align: center; color: #999; padding: 5px;">... 还有 ${CITY_LIST.length - 60} 个城市</div>`;
+            }
+            
+            html += `
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" id="newCityInput" placeholder="添加新城市" style="flex: 1; padding: 8px; font-size: 12px;">
+                        <button onclick="addNewCity()" style="padding: 8px 12px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            <i class="fas fa-plus"></i> 添加
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title"><i class="fas fa-info-circle"></i> 词库统计</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <div style="text-align: center; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #3498db;">${STAR_LIST.length}</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">明星数量</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #3498db;">${CITY_LIST.length}</div>
+                            <div style="font-size: 12px; color: #7f8c8d;">城市数量</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            vocabContent.innerHTML = html;
+            modal.classList.add('active');
+        }
+        
+        function removeFromList(type, item) {
+            let list = type === 'star' ? STAR_LIST : CITY_LIST;
+            let saveFunction = type === 'star' ? saveStarListToLocalStorage : saveCityListToLocalStorage;
+            let label = type === 'star' ? '明星' : '城市';
+            
+            const index = list.indexOf(item);
+            if (index !== -1) {
+                if (confirm(`确定要从${label}词库中移除 "${item}" 吗？`)) {
+                    list.splice(index, 1);
+                    saveFunction();
+                    updateVocabStats();
+                    showToast(`已移除${label}: ${item}`, 'info');
+                    setTimeout(showVocabManagement, 100);
+                }
+            }
+        }
+        
+        function addNewStar() {
+            const input = document.getElementById('newStarInput');
+            const starName = input.value.trim();
+            
+            if (!starName) {
+                showToast('请输入明星名称', 'warning');
+                return;
+            }
+            
+            if (addToStarListIfNew(starName)) {
+                input.value = '';
+                setTimeout(showVocabManagement, 100);
+            } else {
+                showToast(`明星 "${starName}" 已存在`, 'info');
+            }
+        }
+        
+        function addNewCity() {
+            const input = document.getElementById('newCityInput');
+            const cityName = input.value.trim();
+            
+            if (!cityName) {
+                showToast('请输入城市名称', 'warning');
+                return;
+            }
+            
+            if (addToCityListIfNew(cityName)) {
+                input.value = '';
+                setTimeout(showVocabManagement, 100);
+            } else {
+                showToast(`城市 "${cityName}" 已存在`, 'info');
+            }
+        }
+        
+        function exportVocab() {
+            const data = {
+                stars: STAR_LIST,
+                cities: CITY_LIST,
+                exportDate: new Date().toISOString(),
+                version: '1.0',
+                description: '演唱会订单管理系统智能词库'
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `演唱会智能词库_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('词库导出成功', 'success');
+        }
+        
+        function importVocab() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        let importedCount = 0;
+                        
+                        if (data.stars && Array.isArray(data.stars)) {
+                            data.stars.forEach(star => {
+                                if (!STAR_LIST.includes(star)) {
+                                    STAR_LIST.unshift(star);
+                                    importedCount++;
+                                }
+                            });
+                            saveStarListToLocalStorage();
+                        }
+                        
+                        if (data.cities && Array.isArray(data.cities)) {
+                            data.cities.forEach(city => {
+                                if (!CITY_LIST.includes(city)) {
+                                    CITY_LIST.unshift(city);
+                                    importedCount++;
+                                }
+                            });
+                            saveCityListToLocalStorage();
+                        }
+                        
+                        updateVocabStats();
+                        showToast(`成功导入 ${importedCount} 个词条`, 'success');
+                        setTimeout(showVocabManagement, 100);
+                    } catch (error) {
+                        showToast('导入失败：文件格式不正确', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+        
+        function resetVocab() {
+            if (confirm('确定要重置词库吗？系统将恢复为初始词库，自定义词条将被清空。')) {
+                // 恢复默认明星列表
+                STAR_LIST = [
+                    '汪苏泷', '周杰伦', '林俊杰', '陈奕迅', '张学友', '刘德华', '王力宏', 
+                    '薛之谦', '李荣浩', '张杰', '毛不易', '华晨宇', '周深', '赵雷',
+                    '许嵩', '胡彦斌', '吴青峰', '萧敬腾', '林宥嘉', '汪峰', '朴树',
+                    '李健', '胡夏', '郁可唯', '张信哲', '周兴哲', '伍佰', '郑钧',
+                    '张震岳', '李宗盛', '罗大佑', '陶喆', '王杰', '齐秦', '崔健',
+                    '谢霆锋', '陈小春', '古巨基', '李克勤', '侧田', '方大同', '陈柏宇',
+                    '张惠妹', '蔡依林', '邓紫棋', '张靓颖', '孙燕姿', '梁静茹', '王菲',
+                    '莫文蔚', '田馥甄', '刘若英', '范玮琪', '蔡健雅', '徐佳莹', '容祖儿',
+                    '杨丞琳', '王心凌', '萧亚轩', '张韶涵', '金莎', '阿兰', '梓渝',
+                    '吉克隽逸', '袁娅维', '黄绮珊', '韩红', '那英', '李宇春', '周笔畅',
+                    '尚雯婕', '萨顶顶', '阿朵', '五月天', '苏打绿', '鱼丁糸', '逃跑计划'
+                ];
+                
+                // 恢复默认城市列表
+                CITY_LIST = [
+                    '北京', '上海', '天津', '重庆', '广州', '深圳', '成都', '杭州', '南京', '武汉',
+                    '西安', '郑州', '长沙', '合肥', '福州', '厦门', '济南', '青岛', '沈阳', '大连',
+                    '长春', '哈尔滨', '石家庄', '太原', '呼和浩特', '南昌', '南宁', '海口', '贵阳',
+                    '昆明', '拉萨', '兰州', '西宁', '银川', '乌鲁木齐', '苏州', '无锡', '常州', '宁波',
+                    '温州', '绍兴', '金华', '嘉兴', '台州', '湖州', '舟山', '诸暨'
+                ];
+                
+                saveStarListToLocalStorage();
+                saveCityListToLocalStorage();
+                updateVocabStats();
+                showToast('词库已重置为初始状态', 'success');
+                setTimeout(showVocabManagement, 100);
+            }
+        }
+        
+        // =============== 初始化函数 ===============
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+        
+        function initApp() {
+            // 加载自定义词库
+            loadCustomListsFromStorage();
+            
+            // 设置默认日期
+            setDefaultDate();
+            
+            // 添加第一个观演人
+            addPerson();
+            
+            // 初始化分页
+            initPagination();
+            
+            // 渲染数据
+            renderTable();
+            updateStats();
+            renderVerificationLog();
+            updateVocabStats();
+            
+            // 绑定事件
+            bindEvents();
+            
+            // 初始化示例数据
+            if (concerts.length === 0) {
+                initSampleData();
+            }
+        }
+        
+        function generateOrderNumber() {
+            const date = new Date();
+            const year = date.getFullYear().toString().substr(-2);
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `ORD${year}${month}${day}${random}`;
+        }
+        
+        function setDefaultDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('date').value = tomorrow.toISOString().slice(0, 10);
+        }
+        
+        // =============== 新增：分页初始化 ===============
+        function initPagination() {
+            // 设置每页显示条数选择
+            const pageSizeSelect = document.getElementById('pageSizeSelect');
+            pageSizeSelect.value = pageSize;
+            
+            // 绑定事件
+            pageSizeSelect.addEventListener('change', function() {
+                pageSize = parseInt(this.value);
+                currentPage = 1; // 重置到第一页
+                renderTable();
+            });
+            
+            // 跳转页面事件
+            document.getElementById('jumpPageBtn').addEventListener('click', function() {
+                const input = document.getElementById('jumpPageInput');
+                const pageNum = parseInt(input.value);
+                
+                if (pageNum >= 1 && pageNum <= totalPages) {
+                    currentPage = pageNum;
+                    renderTable();
+                    
+                    // 滚动到表格顶部
+                    setTimeout(() => {
+                        document.querySelector('.table-container').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 100);
+                } else {
+                    showToast('请输入有效的页码', 'warning');
+                }
+            });
+            
+            document.getElementById('jumpPageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('jumpPageBtn').click();
+                }
+            });
+        }
+        
+        // =============== 观演人管理相关函数 ===============
+        function addPerson(personData = null) {
+            const container = document.getElementById('personContainer');
+            const personDiv = document.createElement('div');
+            personDiv.className = 'person-fields';
+            personDiv.dataset.index = personCounter;
+            
+            const isFirst = personCounter === 1;
+            
+            personDiv.innerHTML = `
+                <div class="person-header">
+                    <h4>观演人 ${personCounter}</h4>
+                    ${!isFirst ? '<button type="button" class="remove-person-btn" onclick="removePerson(this)"><i class="fas fa-times"></i></button>' : ''}
+                </div>
+                <div class="person-inputs">
+                    <div class="form-group">
+                        <label for="personName${personCounter}">姓名</label>
+                        <input type="text" id="personName${personCounter}" class="person-name" 
+                               placeholder="请输入观演人姓名"
+                               value="${personData ? personData.name : ''}">
+                    </div>
+                    <div class="form-group">
+                        <label for="personId${personCounter}">身份证号码</label>
+                        <input type="text" id="personId${personCounter}" class="person-id" 
+                               placeholder="请输入18位身份证号"
+                               value="${personData ? personData.idNumber : ''}"
+                               maxlength="18">
+                    </div>
+                    <div class="form-group">
+                        <label for="personPhone${personCounter}">手机号</label>
+                        <input type="tel" id="personPhone${personCounter}" class="person-phone" 
+                               placeholder="请输入11位手机号"
+                               value="${personData ? personData.phone : ''}"
+                               maxlength="11">
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(personDiv);
+            personCounter++;
+            updateVisitorCount();
+        }
+
+        function removePerson(button) {
+            const personDiv = button.closest('.person-fields');
+            if (document.querySelectorAll('.person-fields').length <= 1) {
+                showToast('至少需要保留一位观演人表单', 'warning');
+                return;
+            }
+            
+            personDiv.remove();
+            updateVisitorCount();
+            
+            // 重新编号
+            const personFields = document.querySelectorAll('.person-fields');
+            personFields.forEach((div, index) => {
+                const header = div.querySelector('h4');
+                if (header) {
+                    header.innerHTML = `观演人 ${index + 1}`;
+                }
+            });
+            
+            personCounter = personFields.length + 1;
+        }
+
+        function getAllVisitors() {
+            const visitors = [];
+            const personFields = document.querySelectorAll('.person-fields');
+            
+            personFields.forEach(field => {
+                const name = field.querySelector('.person-name')?.value.trim();
+                const idNumber = field.querySelector('.person-id')?.value.trim();
+                const phone = field.querySelector('.person-phone')?.value.trim();
+                
+                if (name || idNumber || phone) {
+                    visitors.push({
+                        name: name || '',
+                        idNumber: idNumber || '',
+                        phone: phone || ''
+                    });
+                }
+            });
+            
+            return visitors;
+        }
+
+        function setVisitors(visitors) {
+            const container = document.getElementById('personContainer');
+            container.innerHTML = '';
+            personCounter = 1;
+            
+            if (visitors && visitors.length > 0) {
+                visitors.forEach(visitor => {
+                    addPerson(visitor);
+                });
+            } else {
+                addPerson(); // 至少添加一个空表单
+            }
+            
+            updateVisitorCount();
+        }
+
+        function updateVisitorCount() {
+            const count = document.querySelectorAll('.person-fields').length;
+            document.getElementById('visitorCount').textContent = count;
+        }
+
+        // =============== 智能解析函数 ===============
+        function extractVisitorsFromText(text) {
+            const visitors = [];
+            const processedIds = new Set();
+            const processedNames = new Set();
+            
+            console.log('开始提取观演人信息，文本长度:', text.length);
+            
+            // 预处理文本：将换行符、制表符等转换为空格
+            const normalizedText = text.replace(/[\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim();
+            
+            // =============== 首先提取所有可能的手机号 ===============
+            const allPhoneNumbers = new Set();
+            const phonePattern = /(?:手机[：:]?\s*|电话[：:]?\s*|手机号[：:]?\s*|电话号[：:]?\s*|号码[：:]?\s*)?(1[3-9]\d{9})\b/g;
+            const phoneMatches = [...normalizedText.matchAll(phonePattern)];
+            
+            phoneMatches.forEach(match => {
+                const phone = match[1];
+                if (/^1[3-9]\d{9}$/.test(phone)) {
+                    allPhoneNumbers.add(phone);
+                }
+            });
+            
+            // =============== 方法1：匹配身份证号 + 姓名 或 姓名 + 身份证号 ===============
+            const pattern1 = /(\d{17}[\dXx]|\d{15})(\s*)([\u4e00-\u9fa5·]{2,4})/g;
+            const pattern2 = /([\u4e00-\u9fa5·]{2,4})(\s*)(\d{17}[\dXx]|\d{15})/g;
+            
+            let allMatches = [];
+            
+            // 执行模式1匹配
+            const matches1 = [...normalizedText.matchAll(pattern1)];
+            matches1.forEach(match => {
+                allMatches.push({
+                    type: 'id-name',
+                    idNumber: match[1].toUpperCase(),
+                    name: match[3],
+                    index: match.index,
+                    fullMatch: match[0]
+                });
+            });
+            
+            // 执行模式2匹配
+            const matches2 = [...normalizedText.matchAll(pattern2)];
+            matches2.forEach(match => {
+                allMatches.push({
+                    type: 'name-id',
+                    idNumber: match[3].toUpperCase(),
+                    name: match[1],
+                    index: match.index,
+                    fullMatch: match[0]
+                });
+            });
+            
+            // 按索引排序（在文本中出现的位置）
+            allMatches.sort((a, b) => a.index - b.index);
+            
+            // 处理所有匹配，避免重复
+            allMatches.forEach(match => {
+                const idNumber = match.idNumber;
+                const name = match.name;
+                
+                // 跳过重复的身份证号或姓名
+                if (processedIds.has(idNumber)) return;
+                if (processedNames.has(name)) return;
+                
+                // 验证身份证号格式
+                if (!(/^\d{17}[\dX]$/.test(idNumber) || /^\d{15}$/.test(idNumber))) {
+                    return;
+                }
+                
+                processedIds.add(idNumber);
+                processedNames.add(name);
+                
+                // 查找对应的手机号
+                let phone = '';
+                
+                // 如果有提取到的手机号，尝试找到最接近这个匹配的手机号
+                if (allPhoneNumbers.size > 0) {
+                    let closestPhone = '';
+                    let minDistance = Infinity;
+                    
+                    // 在文本中查找所有手机号的位置
+                    const phoneRegex = /1[3-9]\d{9}/g;
+                    let phoneMatch;
+                    while ((phoneMatch = phoneRegex.exec(normalizedText)) !== null) {
+                        const phoneNum = phoneMatch[0];
+                        const distance = Math.abs(phoneMatch.index - match.index);
+                        
+                        if (allPhoneNumbers.has(phoneNum) && distance < minDistance && distance < 100) {
+                            minDistance = distance;
+                            closestPhone = phoneNum;
+                        }
+                    }
+                    
+                    if (closestPhone) {
+                        phone = closestPhone;
+                        allPhoneNumbers.delete(closestPhone);
+                    }
+                }
+                
+                visitors.push({
+                    name: name,
+                    idNumber: idNumber,
+                    phone: phone
+                });
+            });
+            
+            return visitors;
+        }
+        
+        function smartParseComplete(text) {
+            console.log('智能解析开始，文本:', text.substring(0, 150) + (text.length > 150 ? '...' : ''));
+            
+            const result = {
+                star: '',
+                city: '',
+                date: '',
+                ticketFace: '',
+                platform: '',
+                agentType: '代拍',
+                wechat: '',
+                visitors: []
+            };
+            
+            // 预处理文本
+            const cleanText = text.replace(/\s+/g, ' ').trim();
+            
+            // 提取基本信息
+            result.star = findStarEnhanced(cleanText);
+            result.city = findCityEnhanced(cleanText);
+            result.date = findDate(cleanText);
+            result.ticketFace = findTicketFace(cleanText);
+            result.platform = findPlatformEnhanced(cleanText);
+            result.wechat = findWechatEnhanced(cleanText);
+            
+            // 提取观演人信息
+            result.visitors = extractVisitorsFromText(text);
+            
+            console.log('解析完成:', {
+                明星: result.star,
+                城市: result.city,
+                日期: result.date,
+                票面: result.ticketFace,
+                观演人数: result.visitors.length
+            });
+            
+            return result;
+        }
+        
+        function findStarEnhanced(text) {
+            // 首先尝试精确匹配
+            for (const star of STAR_LIST) {
+                if (text.includes(star)) {
+                    return star;
+                }
+            }
+            
+            // 尝试模糊匹配（包含关系）
+            const words = text.split(/[\s,，。;；]/);
+            for (const word of words) {
+                for (const star of STAR_LIST) {
+                    if (star.includes(word) && word.length >= 2) {
+                        return star;
+                    }
+                }
+            }
+            
+            return '';
+        }
+        
+        function findCityEnhanced(text) {
+            // 首先尝试精确匹配
+            for (const city of CITY_LIST) {
+                if (text.includes(city)) {
+                    return city;
+                }
+            }
+            
+            // 尝试模糊匹配（包含关系）
+            const words = text.split(/[\s,，。;；]/);
+            for (const word of words) {
+                for (const city of CITY_LIST) {
+                    if (city.includes(word) && word.length >= 2) {
+                        return city;
+                    }
+                }
+            }
+            
+            return '';
+        }
+        
+        function findTicketFace(text) {
+            // 匹配各种票面价格格式
+            const patterns = [
+                /价位可多选[：:]\s*(\d{3,4})/,
+                /票面[：:]\s*(\d{3,4})/,
+                /价格[：:]\s*(\d{3,4})/,
+                /价位[：:]\s*(\d{3,4})/,
+                /(\d{3,4})\s*元/,
+                /¥\s*(\d{3,4})/,
+                /￥\s*(\d{3,4})/,
+                /\b(\d{3,4})\b(?![\.\d])/
+            ];
+            
+            for (const pattern of patterns) {
+                const match = text.match(pattern);
+                if (match && match[1]) {
+                    const num = parseInt(match[1]);
+                    if (num >= 180 && num <= 9999) {
+                        return match[1] + '元';
+                    }
+                }
+            }
+            
+            return '';
+        }
+        
+        function findPlatformEnhanced(text) {
+            const platforms = ['大麦', '猫眼', '秀动', '票星球', '纷玩岛', '淘宝', '淘票票', '美团'];
+            
+            for (const platform of platforms) {
+                if (text.includes(platform)) {
+                    return platform;
+                }
+            }
+            
+            return '';
+        }
+        
+        function findWechatEnhanced(text) {
+            const wechatPatterns = [
+                /微信[:\：]\s*([a-zA-Z0-9_\-\u4e00-\u9fa5]+)/i,
+                /vx[:\：]\s*([a-zA-Z0-9_\-\u4e00-\u9fa5]+)/i,
+                /wx[:\：]\s*([a-zA-Z0-9_\-\u4e00-\u9fa5]+)/i
+            ];
+            
+            for (const pattern of wechatPatterns) {
+                const match = text.match(pattern);
+                if (match && match[1]) {
+                    return match[1].trim();
+                }
+            }
+            
+            return '';
+        }
+        
+        function findDate(text) {
+            const patterns = [
+                /\d{4}年\d{1,2}月\d{1,2}日/,
+                /\d{4}年\d{1,2}月\d{1,2}号/,
+                /\d{1,2}月\d{1,2}日/,
+                /\d{1,2}月\d{1,2}号/,
+                /\d{4}-\d{1,2}-\d{1,2}/,
+                /\d{1,2}[\.\/\-]\d{1,2}/
+            ];
+            
+            for (const pattern of patterns) {
+                const match = text.match(pattern);
+                if (match) {
+                    const parsed = parseDate(match[0]);
+                    if (parsed) return parsed;
+                }
+            }
+            
+            return '';
+        }
+        
+        function parseDate(dateStr) {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            // 处理 "6月15日" 格式
+            if (dateStr.includes('月') && (dateStr.includes('日') || dateStr.includes('号'))) {
+                const match = dateStr.match(/(\d{1,2})月(\d{1,2})[日号]/);
+                if (match) {
+                    const month = parseInt(match[1]);
+                    const day = parseInt(match[2]);
+                    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+                        return `${currentYear}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                    }
+                }
+            }
+            
+            // 处理 "2023年6月15日" 格式
+            const fullDateMatch = dateStr.match(/(\d{4})年(\d{1,2})月(\d{1,2})[日号]/);
+            if (fullDateMatch) {
+                const year = parseInt(fullDateMatch[1]);
+                const month = parseInt(fullDateMatch[2]);
+                const day = parseInt(fullDateMatch[3]);
+                if (year >= 2020 && year <= 2030 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+                    return `${year}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            // 处理 "06-15" 格式
+            const slashDotMatch = dateStr.match(/(\d{1,2})[\.\/\-](\d{1,2})/);
+            if (slashDotMatch) {
+                const month = parseInt(slashDotMatch[1]);
+                const day = parseInt(slashDotMatch[2]);
+                if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+                    return `${currentYear}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                }
+            }
+            
+            // 处理 "2023-06-15" 格式
+            if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(dateStr)) {
+                return dateStr;
+            }
+            
+            return '';
+        }
+        
+        function showParseResultEnhanced(result) {
+            const previewContent = document.getElementById('pastePreviewContent');
+            
+            let html = '<div class="paste-preview">';
+            
+            // 基本信息
+            html += `
+                <div style="font-weight: bold; color: #2c3e50; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee;">
+                    基本信息识别结果
+                </div>
+            `;
+            
+            const fields = [
+                { label: '明星', value: result.star, icon: 'fas fa-user' },
+                { label: '城市', value: result.city, icon: 'fas fa-map-marker-alt' },
+                { label: '日期', value: result.date, icon: 'fas fa-calendar' },
+                { label: '票面', value: result.ticketFace, icon: 'fas fa-ticket-alt' },
+                { label: '平台', value: result.platform, icon: 'fas fa-shopping-cart' },
+                { label: '微信', value: result.wechat, icon: 'fab fa-weixin' },
+                { label: '代拍类型', value: result.agentType, icon: 'fas fa-tasks' }
+            ];
+            
+            fields.forEach(field => {
+                const hasValue = field.value && field.value.trim();
+                const statusClass = hasValue ? 'result-success' : 'result-warning';
+                const icon = hasValue ? '<i class="fas fa-check-circle" style="color: #27ae60; margin-right: 5px;"></i>' 
+                                      : '<i class="fas fa-exclamation-circle" style="color: #f39c12; margin-right: 5px;"></i>';
+                
+                html += `
+                    <div class="paste-result-item">
+                        <span class="result-label">
+                            <i class="${field.icon}"></i> ${field.label}：
+                        </span>
+                        <span class="result-value ${statusClass}">
+                            ${icon} ${hasValue ? field.value : '未识别'}
+                        </span>
+                    </div>
+                `;
+            });
+            
+            // 观演人信息
+            html += `
+                <div style="font-weight: bold; color: #2c3e50; margin: 20px 0 10px 0; padding-top: 15px; border-top: 1px solid #eee;">
+                    观演人识别结果 (${result.visitors.length}人)
+                </div>
+            `;
+            
+            if (result.visitors.length > 0) {
+                result.visitors.forEach((visitor, index) => {
+                    const hasId = visitor.idNumber;
+                    const hasPhone = visitor.phone;
+                    
+                    html += `
+                        <div style="background-color: #f8f9fa; margin: 8px 0; padding: 12px; border-radius: 6px; border-left: 4px solid #3498db;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <div style="font-weight: bold; color: #2c3e50;">
+                                    <i class="fas fa-user-circle"></i> 观演人 ${index + 1}: ${visitor.name || '未识别姓名'}
+                                </div>
+                                <div style="font-size: 11px; color: #666;">
+                                    ${visitor.name && hasId && hasPhone ? '完整' : 
+                                      visitor.name && hasId ? '缺手机号' : 
+                                      visitor.name && hasPhone ? '缺身份证' : '信息不全'}
+                                </div>
+                            </div>
+                            
+                            <div style="font-size: 12px;">
+                                <div style="display: flex; margin-bottom: 5px;">
+                                    <div style="width: 60px; color: #666;">身份证:</div>
+                                    <div style="flex: 1;">
+                                        <span style="color: ${hasId ? '#27ae60' : '#e74c3c'}; font-family: monospace;">
+                                            ${visitor.idNumber || '未识别'}
+                                        </span>
+                                        ${hasId ? ' <i class="fas fa-check" style="color: #27ae60;"></i>' : ''}
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex;">
+                                    <div style="width: 60px; color: #666;">手机号:</div>
+                                    <div style="flex: 1;">
+                                        <span style="color: ${hasPhone ? '#27ae60' : '#e74c3c'}; font-family: monospace;">
+                                            ${visitor.phone || '未识别'}
+                                        </span>
+                                        ${hasPhone ? ' <i class="fas fa-check" style="color: #27ae60;"></i>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `
+                    <div style="text-align: center; padding: 20px; color: #e74c3c; background-color: #fdf2f2; border-radius: 6px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <div>未识别到观演人信息</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                            请确认输入格式是否正确，或手动填写观演人信息
+                        </div>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            previewContent.innerHTML = html;
+            document.getElementById('pastePreviewModal').classList.add('active');
+        }
+        
+        function fillForm(result) {
+            // 填充基本表单
+            if (result.star) {
+                document.getElementById('star').value = result.star;
+            }
+            
+            if (result.city) {
+                document.getElementById('city').value = result.city;
+            }
+            
+            if (result.date) {
+                document.getElementById('date').value = result.date;
+            }
+            
+            if (result.ticketFace) {
+                document.getElementById('ticketFace').value = result.ticketFace;
+            }
+            
+            if (result.platform) {
+                document.getElementById('platform').value = result.platform;
+            }
+            
+            if (result.wechat) {
+                document.getElementById('wechat').value = result.wechat;
+            }
+            
+            // 填充观演人
+            if (result.visitors && result.visitors.length > 0) {
+                setVisitors(result.visitors);
+            } else {
+                // 如果没有识别到观演人，至少保留一个空表单
+                const currentVisitors = getAllVisitors();
+                if (currentVisitors.length === 0) {
+                    addPerson();
+                }
+            }
+            
+            // 自动聚焦到第一个空字段
+            setTimeout(() => {
+                const fields = [
+                    document.getElementById('star'),
+                    document.getElementById('city'),
+                    document.getElementById('wechat'),
+                    document.getElementById('ticketFace')
+                ];
+                
+                for (const field of fields) {
+                    if (!field.value.trim()) {
+                        field.focus();
+                        break;
+                    }
+                }
+            }, 100);
+            
+            // 如果有识别结果，显示提示
+            const identifiedFields = [result.star, result.city, result.date, result.wechat, result.ticketFace].filter(Boolean).length;
+            if (identifiedFields > 0) {
+                showToast(`已识别出${identifiedFields}个字段，请检查并补充其他信息后保存。`, 'success');
+            }
+        }
+        
+        function addExampleText() {
+            const examples = [
+                "周杰伦/上海/6月15日/1280元/大麦/jayfan123/张三32012319900101123413800138000李四32012319900202234513900139000",
+                "诸暨王力宏  演唱会\n时间可多选：1.2/1.3\n价位可多选：1380\n几张：1\n观影人信息（姓名+身份证号）：姜超迪330281199803136320\n账号一（手机号）:17706793225",
+                "杭州林俊杰演唱会 12.25 980元 猫眼 微信:jjfan 张三33010119900101123413800138000",
+                "周杰伦 上海 6.15 1280 大麦 jayfan 张三 320123199001011234 13800138000 李四 320123199002022345 13900139000"
+            ];
+            
+            const randomExample = examples[Math.floor(Math.random() * examples.length)];
+            document.getElementById('pasteInput').value = randomExample;
+            showToast('已添加示例文本，点击"智能识别"测试功能', 'info');
+        }
+        
+        function showToast(message, type = 'info') {
+            const existingToasts = document.querySelectorAll('.toast-message');
+            existingToasts.forEach(toast => toast.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-message toast-${type}`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+        
+        // =============== 订单管理函数 ===============
+        function saveOrder() {
+            const concert = {
+                star: document.getElementById('star').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                date: document.getElementById('date').value,
+                ticketFace: document.getElementById('ticketFace').value.trim(),
+                platform: document.getElementById('platform').value,
+                agentType: document.getElementById('agentType').value,
+                wechat: document.getElementById('wechat').value.trim(),
+                orderNumber: generateOrderNumber(),
+                visitors: getAllVisitors(),
+                status: "pending",
+                createdAt: new Date().toISOString(),
+                submitTime: new Date().toISOString()
+            };
+            
+            // =============== 智能学习：自动收录明星和城市 ===============
+            if (concert.star) {
+                addToStarListIfNew(concert.star);
+            }
+            
+            if (concert.city) {
+                addToCityListIfNew(concert.city);
+            }
+            
+            // 基本验证
+            if (!concert.star && !concert.city && !concert.wechat) {
+                showToast('请至少填写明星、城市或微信中的一个字段', 'warning');
+                return;
+            }
+            
+            // 验证观演人信息
+            if (concert.visitors.length > 0) {
+                for (let visitor of concert.visitors) {
+                    if (visitor.idNumber && !validateIdNumber(visitor.idNumber)) {
+                        showToast(`观演人"${visitor.name}"的身份证号码格式不正确`, 'warning');
+                    }
+                    
+                    if (visitor.phone && !validatePhone(visitor.phone)) {
+                        showToast(`观演人"${visitor.name}"的手机号码格式不正确`, 'warning');
+                    }
+                }
+            }
+            
+            // 设置默认值
+            if (!concert.date) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                concert.date = tomorrow.toISOString().slice(0, 10);
+            }
+            
+            if (!concert.agentType) {
+                concert.agentType = '代拍';
+            }
+            
+            if (editIndex === -1) {
+                concerts.push(concert);
+                showToast('订单添加成功！', 'success');
+                
+                // 新订单添加到末尾，跳转到最后一页
+                const totalItems = currentSearchResults.length > 0 ? currentSearchResults.length : concerts.length;
+                totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+                currentPage = totalPages;
+            } else {
+                concert.status = concerts[editIndex].status;
+                concert.orderNumber = concerts[editIndex].orderNumber;
+                concert.createdAt = concerts[editIndex].createdAt;
+                concert.submitTime = concerts[editIndex].submitTime;
+                if (concerts[editIndex].verifiedAt) {
+                    concert.verifiedAt = concerts[editIndex].verifiedAt;
+                }
+                concerts[editIndex] = concert;
+                editIndex = -1;
+                document.querySelector('.btn-primary i').className = 'fas fa-edit';
+                document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-edit"></i> 更新订单';
+                showToast('订单更新成功！', 'success');
+            }
+            
+            saveToLocalStorage();
+            renderTable();
+            updateStats();
+            resetForm();
+        }
+        
+        function resetForm() {
+            document.getElementById('star').value = '';
+            document.getElementById('city').value = '';
+            setDefaultDate();
+            document.getElementById('ticketFace').value = '';
+            document.getElementById('platform').value = '';
+            document.getElementById('agentType').value = '';
+            document.getElementById('wechat').value = '';
+            
+            setVisitors([]);
+            
+            editIndex = -1;
+            document.querySelector('.btn-primary i').className = 'fas fa-save';
+            document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-save"></i> 保存订单';
+            
+            document.getElementById('pasteInput').value = '';
+            
+            showToast('表单已重置', 'info');
+        }
+        
+        function saveToLocalStorage() {
+            localStorage.setItem('concerts', JSON.stringify(concerts));
+            localStorage.setItem('verificationLog', JSON.stringify(verificationLog));
+        }
+        
+        function validateIdNumber(idNumber) {
+            if (!idNumber) return false;
+            idNumber = idNumber.toUpperCase().trim();
+            
+            if (!/^\d{17}[\dX]$|^\d{15}$/.test(idNumber)) return false;
+            if (idNumber.length !== 15 && idNumber.length !== 18) return false;
+            
+            return true;
+        }
+        
+        function validatePhone(phone) {
+            if (!phone) return false;
+            phone = phone.trim().replace(/\D/g, '');
+            return /^1[3-9]\d{9}$/.test(phone);
+        }
+        
+        function initSampleData() {
+            const now = new Date();
+            const sampleDate = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+            
+            concerts = [
+                {
+                    star: "周杰伦",
+                    city: "上海",
+                    date: sampleDate.toISOString().slice(0, 10),
+                    ticketFace: "1280/1580连坐",
+                    platform: "大麦",
+                    agentType: "代拍",
+                    wechat: "jayfan123",
+                    orderNumber: generateOrderNumber(),
+                    status: "pending",
+                    createdAt: new Date().toISOString(),
+                    submitTime: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    visitors: [
+                        {
+                            name: "张三",
+                            idNumber: "310101199001011234",
+                            phone: "13812345678"
+                        },
+                        {
+                            name: "李四",
+                            idNumber: "310102199102022345",
+                            phone: "13987654321"
+                        }
+                    ]
+                },
+                {
+                    star: "五月天",
+                    city: "北京",
+                    date: sampleDate.toISOString().slice(0, 10),
+                    ticketFace: "855看台",
+                    platform: "纷玩岛",
+                    agentType: "录入",
+                    wechat: "maydayfan",
+                    orderNumber: generateOrderNumber(),
+                    status: "verified",
+                    createdAt: new Date().toISOString(),
+                    submitTime: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                    verifiedAt: new Date(now.getTime() - 12 * 60 * 60 * 1000).toISOString(),
+                    visitors: [
+                        {
+                            name: "王五",
+                            idNumber: "110101199203033456",
+                            phone: "13711223344"
+                        }
+                    ]
+                },
+                {
+                    star: "王力宏",
+                    city: "诸暨",
+                    date: "2024-01-02",
+                    ticketFace: "1380元",
+                    platform: "大麦",
+                    agentType: "代拍",
+                    wechat: "wlhfan",
+                    orderNumber: generateOrderNumber(),
+                    status: "pending",
+                    createdAt: new Date().toISOString(),
+                    submitTime: new Date().toISOString(),
+                    visitors: [
+                        {
+                            name: "姜超迪",
+                            idNumber: "330281199803136320",
+                            phone: "17706793225"
+                        }
+                    ]
+                }
+            ];
+            
+            saveToLocalStorage();
+            renderTable();
+            updateStats();
+        }
+        
+        // =============== 表格渲染函数（添加分页功能） ===============
+        function renderTable() {
+            const tableBody = document.getElementById('tableBody');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const pagination = document.getElementById('pagination');
+            const totalOrdersCount = document.getElementById('totalOrdersCount');
+            const currentPageSize = document.getElementById('currentPageSize');
+            const jumpPageInput = document.getElementById('jumpPageInput');
+            const recordCount = document.getElementById('recordCount');
+            
+            // 确定要显示的数据源
+            let dataToDisplay = [];
+            if (currentSearchResults.length > 0) {
+                dataToDisplay = currentSearchResults;
+            } else {
+                dataToDisplay = concerts;
+            }
+            
+            // 应用状态过滤
+            if (currentFilter === 'pending') {
+                dataToDisplay = dataToDisplay.filter(order => order.status === 'pending');
+            } else if (currentFilter === 'verified') {
+                dataToDisplay = dataToDisplay.filter(order => order.status === 'verified');
+            }
+            
+            currentDisplayData = dataToDisplay;
+            
+            // 计算分页
+            const totalItems = dataToDisplay.length;
+            totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            
+            // 确保当前页有效
+            if (currentPage > totalPages) {
+                currentPage = totalPages;
+            }
+            
+            // 获取当前页的数据
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = Math.min(startIndex + pageSize, totalItems);
+            const currentPageData = dataToDisplay.slice(startIndex, endIndex);
+            
+            // 更新统计信息
+            totalOrdersCount.textContent = totalItems;
+            currentPageSize.textContent = pageSize;
+            jumpPageInput.value = currentPage;
+            recordCount.textContent = concerts.length;
+            
+            // 显示或隐藏分页
+            if (totalItems > pageSize) {
+                pagination.style.display = 'flex';
+                renderPaginationButtons();
+            } else {
+                pagination.style.display = 'none';
+            }
+            
+            // 更新分页信息
+            document.getElementById('paginationInfo').textContent = 
+                `第 ${currentPage} 页 / 共 ${totalPages} 页，共 ${totalItems} 条记录`;
+            
+            if (currentPageData.length === 0) {
+                tableBody.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                emptyMessage.innerHTML = `
+                    <i class="fas fa-search" style="font-size: 2.5rem; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>${dataToDisplay.length === 0 ? '暂无演唱会订单，请添加第一条订单' : '当前页无数据'}</p>
+                `;
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+            
+            let tableHTML = '';
+            
+            currentPageData.forEach((concert, index) => {
+                const originalIndex = concerts.findIndex(c => c.orderNumber === concert.orderNumber);
+                const globalIndex = startIndex + index + 1; // 全局序号
+                
+                const submitTime = new Date(concert.submitTime).toLocaleString('zh-CN', {
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const visitorNames = concert.visitors.map(v => v.name).join('、');
+                const visitorCount = concert.visitors.length;
+                
+                tableHTML += `
+                    <tr class="clickable-row" data-index="${originalIndex}">
+                        <td>
+                            <div class="table-cell-content">
+                                <span class="cell-main">${concert.star}</span>
+                                <span class="cell-sub">${concert.city}</span>
+                                <div class="cell-sub" style="font-size: 10px; color: #999;">#${globalIndex}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="visitor-names" title="${visitorNames}">
+                                ${visitorNames}
+                                <span class="visitor-count">(${visitorCount}人)</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="table-cell-content">
+                                <span class="cell-main">${concert.ticketFace || '未填写'}</span>
+                                <span class="cell-sub">${concert.platform || '未选择'}</span>
+                            </div>
+                        </td>
+                        <td>${concert.date}</td>
+                        <td>
+                            <span class="agent-type agent-${concert.agentType === '代拍' ? 'dispatch' : concert.agentType === '录入' ? 'input' : 'invitation'}">
+                                ${concert.agentType}
+                            </span>
+                        </td>
+                        <td>${concert.wechat}</td>
+                        <td>
+                            <div class="submit-time">${submitTime}</div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-${concert.status}">
+                                ${concert.status === 'pending' ? '待核销' : '已核销'}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn view-btn" onclick="viewOrder(${originalIndex})" title="查看">
+                                    <i class="fas fa-eye"></i> 查看
+                                </button>
+                                <button class="action-btn edit-btn" onclick="editOrder(${originalIndex})" title="编辑">
+                                    <i class="fas fa-edit"></i> 编辑
+                                </button>
+                                <button class="action-btn verify-btn" onclick="verifyOrder(${originalIndex})" title="核销" ${concert.status === 'verified' ? 'disabled' : ''}>
+                                    <i class="fas fa-check"></i> 核销
+                                </button>
+                                <button class="action-btn delete-btn" onclick="deleteOrder(${originalIndex})" title="删除">
+                                    <i class="fas fa-trash"></i> 删除
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = tableHTML;
+            
+            // 添加行点击事件
+            document.querySelectorAll('.clickable-row').forEach(row => {
+                row.addEventListener('click', function(e) {
+                    if (!e.target.closest('.actions')) {
+                        const index = parseInt(this.dataset.index);
+                        viewOrder(index);
+                    }
+                });
+            });
+        }
+        
+        // =============== 新增：渲染分页按钮 ===============
+        function renderPaginationButtons() {
+            const paginationButtons = document.getElementById('paginationButtons');
+            
+            let buttonsHTML = '';
+            
+            // 上一页按钮
+            buttonsHTML += `
+                <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" 
+                        onclick="${currentPage > 1 ? 'goToPage(' + (currentPage - 1) + ')' : ''}">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // 计算显示的页码范围
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, startPage + 4);
+            
+            // 调整起始页码，确保显示5个页码（如果可能）
+            if (endPage - startPage < 4) {
+                startPage = Math.max(1, endPage - 4);
+            }
+            
+            // 第一页
+            if (startPage > 1) {
+                buttonsHTML += `
+                    <button class="page-btn ${currentPage === 1 ? 'active' : ''}" 
+                            onclick="goToPage(1)">1</button>
+                `;
+                
+                if (startPage > 2) {
+                    buttonsHTML += '<span class="page-ellipsis">...</span>';
+                }
+            }
+            
+            // 中间页码
+            for (let i = startPage; i <= endPage; i++) {
+                buttonsHTML += `
+                    <button class="page-btn ${currentPage === i ? 'active' : ''}" 
+                            onclick="goToPage(${i})">${i}</button>
+                `;
+            }
+            
+            // 最后一页
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    buttonsHTML += '<span class="page-ellipsis">...</span>';
+                }
+                
+                buttonsHTML += `
+                    <button class="page-btn ${currentPage === totalPages ? 'active' : ''}" 
+                            onclick="goToPage(${totalPages})">${totalPages}</button>
+                `;
+            }
+            
+            // 下一页按钮
+            buttonsHTML += `
+                <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" 
+                        onclick="${currentPage < totalPages ? 'goToPage(' + (currentPage + 1) + ')' : ''}">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            paginationButtons.innerHTML = buttonsHTML;
+        }
+        
+        // =============== 新增：跳转到指定页 ===============
+        function goToPage(pageNum) {
+            if (pageNum >= 1 && pageNum <= totalPages) {
+                currentPage = pageNum;
+                renderTable();
+                
+                // 平滑滚动到表格顶部
+                setTimeout(() => {
+                    document.querySelector('.table-container').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            }
+        }
+        
+        function updateStats() {
+            const totalRecords = concerts.length;
+            const totalVisitors = concerts.reduce((sum, concert) => sum + (concert.visitors ? concert.visitors.length : 0), 0);
+            const pendingOrders = concerts.filter(concert => concert.status === 'pending').length;
+            const verifiedOrders = concerts.filter(concert => concert.status === 'verified').length;
+            
+            document.getElementById('totalRecords').textContent = totalRecords;
+            document.getElementById('totalVisitors').textContent = totalVisitors;
+            document.getElementById('pendingOrders').textContent = pendingOrders;
+            document.getElementById('verifiedOrders').textContent = verifiedOrders;
+        }
+        
+        function renderVerificationLog() {
+            const logContainer = document.getElementById('verificationLog');
+            const recentLogs = verificationLog.slice(-5).reverse();
+            
+            if (recentLogs.length === 0) {
+                logContainer.innerHTML = '<div class="log-item">暂无核销记录</div>';
+                return;
+            }
+            
+            let logHTML = '';
+            recentLogs.forEach(log => {
+                const time = new Date(log.time).toLocaleTimeString('zh-CN', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                logHTML += `
+                    <div class="log-item">
+                        <span class="log-time">${time}</span>
+                        <span class="log-action">${log.action}</span>
+                        <span class="log-verified">${log.details}</span>
+                    </div>
+                `;
+            });
+            
+            logContainer.innerHTML = logHTML;
+        }
+
+        function addVerificationLog(action, details) {
+            const logEntry = {
+                time: new Date().toISOString(),
+                action: action,
+                details: details
+            };
+            
+            verificationLog.push(logEntry);
+            if (verificationLog.length > 100) {
+                verificationLog.shift();
+            }
+            
+            saveToLocalStorage();
+            renderVerificationLog();
+        }
+        
+        // =============== 订单操作函数 ===============
+        function viewOrder(index) {
+            const concert = concerts[index];
+            currentViewingOrder = concert;
+            
+            const detailsContent = document.getElementById('orderDetailsContent');
+            let html = '';
+            
+            html += `
+                <div class="detail-section">
+                    <div class="detail-title"><i class="fas fa-info-circle"></i> 订单信息</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">订单号：</span>
+                            <span class="detail-value">${concert.orderNumber}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">明星：</span>
+                            <span class="detail-value">${concert.star}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">城市：</span>
+                            <span class="detail-value">${concert.city}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">日期：</span>
+                            <span class="detail-value">${concert.date}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">票面：</span>
+                            <span class="detail-value">${concert.ticketFace || '未填写'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">平台：</span>
+                            <span class="detail-value">${concert.platform || '未选择'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">代拍类型：</span>
+                            <span class="detail-value">${concert.agentType}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">提交人微信：</span>
+                            <span class="detail-value">${concert.wechat}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">状态：</span>
+                            <span class="detail-value">
+                                <span class="status-badge status-${concert.status}">
+                                    ${concert.status === 'pending' ? '待核销' : '已核销'}
+                                </span>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">提交时间：</span>
+                            <span class="detail-value">${new Date(concert.submitTime).toLocaleString('zh-CN')}</span>
+                        </div>
+                        ${concert.verifiedAt ? `
+                            <div class="detail-item">
+                                <span class="detail-label">核销时间：</span>
+                                <span class="detail-value">${new Date(concert.verifiedAt).toLocaleString('zh-CN')}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <div class="detail-title"><i class="fas fa-user-friends"></i> 观演人信息 (${concert.visitors.length}人)</div>
+                    <div class="visitor-details">
+                        <table class="visitor-table">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>身份证号码</th>
+                                    <th>手机号</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            `;
+            
+            concert.visitors.forEach(visitor => {
+                html += `
+                    <tr>
+                        <td>${visitor.name}</td>
+                        <td>${visitor.idNumber || '未填写'}</td>
+                        <td>${visitor.phone || '未填写'}</td>
+                    </tr>
+                `;
+            });
+            
+            html += `
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            detailsContent.innerHTML = html;
+            document.getElementById('viewOrderModal').classList.add('active');
+        }
+        
+        function editOrder(index) {
+            const concert = concerts[index];
+            editIndex = index;
+            
+            document.getElementById('star').value = concert.star;
+            document.getElementById('city').value = concert.city;
+            document.getElementById('date').value = concert.date;
+            document.getElementById('ticketFace').value = concert.ticketFace || '';
+            document.getElementById('platform').value = concert.platform || '';
+            document.getElementById('agentType').value = concert.agentType;
+            document.getElementById('wechat').value = concert.wechat;
+            
+            setVisitors(concert.visitors);
+            
+            document.querySelector('.btn-primary i').className = 'fas fa-edit';
+            document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-edit"></i> 更新订单';
+            
+            showToast('已加载订单信息，请修改后点击"更新订单"保存', 'info');
+            
+            document.querySelector('.left-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function verifyOrder(index) {
+            if (concerts[index].status === 'verified') {
+                showToast('此订单已经核销过了', 'warning');
+                return;
+            }
+            
+            if (confirm('确定要核销这个订单吗？此操作不可撤销。')) {
+                concerts[index].status = 'verified';
+                concerts[index].verifiedAt = new Date().toISOString();
+                
+                const visitorNames = concerts[index].visitors.map(v => v.name).join('、');
+                addVerificationLog('核销订单', `${concerts[index].star} - ${visitorNames}`);
+                
+                saveToLocalStorage();
+                renderTable();
+                updateStats();
+                
+                showToast('订单核销成功！', 'success');
+            }
+        }
+        
+        function deleteOrder(index) {
+            if (confirm('确定要删除这个订单吗？此操作不可撤销。')) {
+                const deletedOrder = concerts.splice(index, 1)[0];
+                
+                const visitorNames = deletedOrder.visitors.map(v => v.name).join('、');
+                addVerificationLog('删除订单', `${deletedOrder.star} - ${visitorNames}`);
+                
+                saveToLocalStorage();
+                
+                // 如果当前页没有数据了，且不是第一页，则回到上一页
+                const totalItems = currentSearchResults.length > 0 ? currentSearchResults.length : concerts.length;
+                const currentPageStartIndex = (currentPage - 1) * pageSize;
+                if (currentPage > 1 && currentPageStartIndex >= totalItems) {
+                    currentPage--;
+                }
+                
+                renderTable();
+                updateStats();
+                
+                showToast('订单删除成功！', 'success');
+            }
+        }
+        
+        // =============== 搜索功能 ===============
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase().trim();
+            const searchIdNumber = document.getElementById('searchIdNumber').value.trim();
+            const searchPhone = document.getElementById('searchPhone').value.trim();
+            const searchWechat = document.getElementById('searchWechat').value.toLowerCase().trim();
+            
+            let filteredConcerts = concerts;
+            
+            if (currentFilter === 'pending') {
+                filteredConcerts = filteredConcerts.filter(concert => concert.status === 'pending');
+            } else if (currentFilter === 'verified') {
+                filteredConcerts = filteredConcerts.filter(concert => concert.status === 'verified');
+            }
+            
+            if (searchInput) {
+                filteredConcerts = filteredConcerts.filter(concert => 
+                    concert.star.toLowerCase().includes(searchInput) ||
+                    concert.city.toLowerCase().includes(searchInput) ||
+                    concert.wechat.toLowerCase().includes(searchInput) ||
+                    concert.visitors.some(visitor => 
+                        visitor.name.toLowerCase().includes(searchInput) ||
+                        visitor.idNumber.toLowerCase().includes(searchInput) ||
+                        visitor.phone.includes(searchInput)
+                    )
+                );
+            }
+            
+            if (searchIdNumber) {
+                filteredConcerts = filteredConcerts.filter(concert =>
+                    concert.visitors.some(visitor => 
+                        visitor.idNumber.includes(searchIdNumber)
+                    )
+                );
+            }
+            
+            if (searchPhone) {
+                filteredConcerts = filteredConcerts.filter(concert =>
+                    concert.visitors.some(visitor => 
+                        visitor.phone.includes(searchPhone)
+                    )
+                );
+            }
+            
+            if (searchWechat) {
+                filteredConcerts = filteredConcerts.filter(concert =>
+                    concert.wechat.toLowerCase().includes(searchWechat)
+                );
+            }
+            
+            currentSearchResults = filteredConcerts;
+            currentPage = 1; // 搜索后重置到第一页
+            displaySearchResults(filteredConcerts);
+        }
+        
+        function displaySearchResults(results) {
+            const searchResultsInfo = document.getElementById('searchResultsInfo');
+            
+            if (results.length === 0) {
+                searchResultsInfo.style.display = 'block';
+                searchResultsInfo.textContent = '未找到匹配的订单';
+                renderTable(); // 调用renderTable会显示空状态
+                return;
+            }
+            
+            searchResultsInfo.style.display = 'block';
+            searchResultsInfo.textContent = `找到 ${results.length} 个订单`;
+            
+            // 直接调用renderTable，它会处理分页
+            renderTable();
+        }
+        
+        // =============== 事件绑定函数 ===============
+        function bindEvents() {
+            // 添加观演人
+            document.getElementById('addPersonBtn').addEventListener('click', addPerson);
+            
+            // 保存订单
+            document.getElementById('saveBtn').addEventListener('click', saveOrder);
+            
+            // 重置表单
+            document.getElementById('resetBtn').addEventListener('click', resetForm);
+            
+            // 搜索
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+            
+            // 智能识别
+            document.getElementById('pasteBtn').addEventListener('click', function() {
+                const text = document.getElementById('pasteInput').value.trim();
+                if (!text) {
+                    showToast('请先在文本框中粘贴或输入内容', 'warning');
+                    document.getElementById('pasteInput').focus();
+                    return;
+                }
+                
+                const result = smartParseComplete(text);
+                lastParseResult = result;
+                showParseResultEnhanced(result);
+            });
+            
+            // 一键填充
+            document.getElementById('autoFillBtn').addEventListener('click', function() {
+                const text = document.getElementById('pasteInput').value.trim();
+                if (!text) {
+                    showToast('请先粘贴内容', 'warning');
+                    document.getElementById('pasteInput').focus();
+                    return;
+                }
+                
+                const result = smartParseComplete(text);
+                fillForm(result);
+                showToast('已自动填充表单！请检查并补充其他信息。', 'success');
+            });
+            
+            // 测试
+            document.getElementById('testBtn').addEventListener('click', addExampleText);
+            
+            // 状态筛选
+            document.querySelectorAll('.status-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.status-filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.status;
+                    currentPage = 1; // 状态筛选后重置到第一页
+                    performSearch();
+                });
+            });
+            
+            // Word导出导入
+            document.getElementById('exportWordBtn').addEventListener('click', exportToWord);
+            document.getElementById('importWordFile').addEventListener('change', importFromWord);
+            document.getElementById('confirmImportBtn').addEventListener('click', confirmImport);
+            document.getElementById('cancelImportBtn').addEventListener('click', function() {
+                document.getElementById('importPreviewModal').classList.remove('active');
+                document.getElementById('importWordFile').value = '';
+                importPreviewData = [];
+            });
+            
+            // 词库管理
+            document.getElementById('manageVocabBtn').addEventListener('click', showVocabManagement);
+            document.getElementById('exportVocabBtn').addEventListener('click', exportVocab);
+            document.getElementById('importVocabBtn').addEventListener('click', importVocab);
+            document.getElementById('resetVocabBtn').addEventListener('click', resetVocab);
+            document.getElementById('closeVocabBtn').addEventListener('click', function() {
+                document.getElementById('vocabModal').classList.remove('active');
+            });
+            document.getElementById('closeVocabModal').addEventListener('click', function() {
+                document.getElementById('vocabModal').classList.remove('active');
+            });
+            
+            // 模态框事件
+            document.getElementById('closePasteModal').addEventListener('click', function() {
+                document.getElementById('pastePreviewModal').classList.remove('active');
+            });
+            document.getElementById('cancelPasteBtn').addEventListener('click', function() {
+                document.getElementById('pastePreviewModal').classList.remove('active');
+            });
+            document.getElementById('confirmPasteBtn').addEventListener('click', function() {
+                if (lastParseResult) {
+                    fillForm(lastParseResult);
+                    document.getElementById('pastePreviewModal').classList.remove('active');
+                    document.getElementById('pasteInput').value = '';
+                    showToast('表单已自动填充，请检查并补充其他信息后保存。', 'success');
+                }
+            });
+            document.getElementById('editManuallyBtn').addEventListener('click', function() {
+                if (lastParseResult) {
+                    fillForm(lastParseResult);
+                    document.getElementById('pastePreviewModal').classList.remove('active');
+                    document.getElementById('pasteInput').value = '';
+                }
+            });
+            
+            document.getElementById('closeViewModal').addEventListener('click', function() {
+                document.getElementById('viewOrderModal').classList.remove('active');
+            });
+            document.getElementById('closeDetailsBtn').addEventListener('click', function() {
+                document.getElementById('viewOrderModal').classList.remove('active');
+            });
+            
+            document.getElementById('printOrderBtn').addEventListener('click', function() {
+                if (currentViewingOrder) {
+                    printOrder(currentViewingOrder);
+                }
+            });
+            
+            document.getElementById('closeImportModal').addEventListener('click', function() {
+                document.getElementById('importPreviewModal').classList.remove('active');
+                document.getElementById('importWordFile').value = '';
+                importPreviewData = [];
+            });
+            
+            // 粘贴快捷键
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'v') {
+                    const activeElement = document.activeElement;
+                    if (activeElement && activeElement.id === 'pasteInput') {
+                        setTimeout(() => {
+                            const text = document.getElementById('pasteInput').value.trim();
+                            if (text && text.length > 10) {
+                                const result = smartParseComplete(text);
+                                lastParseResult = result;
+                                showParseResultEnhanced(result);
+                            }
+                        }, 100);
+                    }
+                }
+            });
+        }
+        
+        // =============== Word导出功能 ===============
+        function exportToWord() {
+            const exportScope = document.querySelector('input[name="exportScope"]:checked').value;
+            const exportStatus = document.querySelector('input[name="exportStatus"]:checked').value;
+            
+            let dataToExport = [];
+            
+            if (exportScope === 'filtered') {
+                dataToExport = currentSearchResults.length > 0 ? currentSearchResults : concerts;
+            } else {
+                dataToExport = concerts;
+            }
+            
+            if (exportStatus === 'pending') {
+                dataToExport = dataToExport.filter(order => order.status === 'pending');
+            } else if (exportStatus === 'verified') {
+                dataToExport = dataToExport.filter(order => order.status === 'verified');
+            }
+            
+            if (dataToExport.length === 0) {
+                showToast('没有符合条件的订单可导出', 'warning');
+                return;
+            }
+            
+            const content = generateWordContent(dataToExport, exportScope, exportStatus);
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `演唱会订单_${new Date().toISOString().slice(0, 10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast(`已导出 ${dataToExport.length} 个订单到文档`, 'success');
+        }
+        
+        function generateWordContent(orders, scope, status) {
+            const now = new Date();
+            const exportDate = now.toLocaleDateString('zh-CN');
+            const exportTime = now.toLocaleTimeString('zh-CN');
+            
+            let content = `演唱会订单管理系统 - 导出报告\n`;
+            content += `导出时间：${exportDate} ${exportTime}\n`;
+            content += `导出范围：${scope === 'filtered' ? '当前筛选结果' : '全部订单'}\n`;
+            content += `订单状态：${status === 'all' ? '全部' : status === 'pending' ? '待核销' : '已核销'}\n`;
+            content += `订单总数：${orders.length} 个\n`;
+            content += `\n${'='.repeat(60)}\n\n`;
+            
+            orders.forEach((order, index) => {
+                const submitTime = new Date(order.submitTime).toLocaleString('zh-CN');
+                const statusText = order.status === 'pending' ? '待核销' : '已核销';
+                
+                content += `订单 ${index + 1}: ${order.orderNumber}\n`;
+                content += `${'-'.repeat(40)}\n`;
+                content += `明星：\t\t${order.star}\n`;
+                content += `城市：\t\t${order.city}\n`;
+                content += `日期：\t\t${order.date}\n`;
+                content += `票面：\t\t${order.ticketFace || '未填写'}\n`;
+                content += `平台：\t\t${order.platform || '未选择'}\n`;
+                content += `代拍类型：\t${order.agentType}\n`;
+                content += `提交人微信：\t${order.wechat}\n`;
+                content += `状态：\t\t${statusText}\n`;
+                content += `提交时间：\t${submitTime}\n`;
+                
+                if (order.verifiedAt) {
+                    content += `核销时间：\t${new Date(order.verifiedAt).toLocaleString('zh-CN')}\n`;
+                }
+                
+                content += `\n观演人信息 (${order.visitors.length}人)：\n`;
+                content += `姓名\t\t身份证号码\t\t\t手机号\n`;
+                content += `----\t\t-------------\t\t\t-------\n`;
+                
+                order.visitors.forEach(visitor => {
+                    content += `${visitor.name}\t\t${visitor.idNumber || '未填写'}\t\t${visitor.phone || '未填写'}\n`;
+                });
+                
+                content += `\n${'='.repeat(60)}\n\n`;
+            });
+            
+            content += `报告结束 - 生成时间：${exportDate} ${exportTime}\n`;
+            return content;
+        }
+        
+        // =============== Word导入功能 ===============
+        function importFromWord(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const content = e.target.result;
+                    const parsedOrders = parseWordContent(content);
+                    
+                    if (parsedOrders.length === 0) {
+                        showToast('未能在文件中找到有效的订单数据', 'warning');
+                        event.target.value = '';
+                        return;
+                    }
+                    
+                    importPreviewData = parsedOrders;
+                    showImportPreview(parsedOrders);
+                    
+                } catch (error) {
+                    console.error('导入错误:', error);
+                    showToast('导入失败：' + error.message, 'error');
+                    event.target.value = '';
+                }
+            };
+            
+            reader.readAsText(file, 'UTF-8');
+        }
+        
+        function parseWordContent(content) {
+            const orders = [];
+            let textContent = content.replace(/<[^>]*>/g, ' ');
+            const orderSections = textContent.split(/(?=订单\s*\d+|\n订单\s*\d+)/i);
+            
+            orderSections.forEach(section => {
+                if (!section.trim() || section.length < 10) return;
+                
+                const order = {
+                    star: '',
+                    city: '',
+                    date: '',
+                    ticketFace: '',
+                    platform: '',
+                    agentType: '代拍',
+                    wechat: '',
+                    visitors: [],
+                    status: 'pending',
+                    orderNumber: generateOrderNumber(),
+                    createdAt: new Date().toISOString(),
+                    submitTime: new Date().toISOString()
+                };
+                
+                const starMatch = section.match(/明星[:：]?\s*([^\s,，。\n]+)/i);
+                if (starMatch) order.star = starMatch[1].trim();
+                
+                const cityMatch = section.match(/城市[:：]?\s*([^\s,，。\n]+)/i);
+                if (cityMatch) order.city = cityMatch[1].trim();
+                
+                const dateMatch = section.match(/日期[:：]?\s*([^\s,，。\n]+)/i);
+                if (dateMatch) order.date = parseDate(dateMatch[1].trim());
+                
+                const ticketMatch = section.match(/票面[:：]?\s*([^\s,，。\n]+)/i);
+                if (ticketMatch) order.ticketFace = ticketMatch[1].trim();
+                
+                const platformMatch = section.match(/平台[:：]?\s*([^\s,，。\n]+)/i);
+                if (platformMatch) order.platform = platformMatch[1].trim();
+                
+                const wechatMatch = section.match(/微信[:：]?\s*([^\s,，。\n@]+)/i);
+                if (wechatMatch) order.wechat = wechatMatch[1].trim();
+                
+                const visitorMatches = section.matchAll(/([\u4e00-\u9fa5·]{2,4})\s+(\d{17}[\dXx]|\d{15})\s+(\d{11})?/g);
+                for (const visitorMatch of visitorMatches) {
+                    if (visitorMatch[1]) {
+                        order.visitors.push({
+                            name: visitorMatch[1].trim(),
+                            idNumber: visitorMatch[2] ? visitorMatch[2].trim() : '',
+                            phone: visitorMatch[3] ? visitorMatch[3].trim() : ''
+                        });
+                    }
+                }
+                
+                if (order.star && order.city && order.date) {
+                    orders.push(order);
+                }
+            });
+            
+            return orders;
+        }
+        
+        function showImportPreview(orders) {
+            const previewContent = document.getElementById('importPreviewContent');
+            
+            let html = `<div class="detail-section">
+                <div class="detail-title"><i class="fas fa-info-circle"></i> 导入预览 (${orders.length} 个订单)</div>
+                <p>检测到 ${orders.length} 个订单，请确认是否导入：</p>
+            </div>`;
+            
+            orders.forEach((order, index) => {
+                html += `
+                <div class="detail-section">
+                    <div class="detail-title">订单 ${index + 1}</div>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">明星：</span>
+                            <span class="detail-value">${order.star}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">城市：</span>
+                            <span class="detail-value">${order.city}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">日期：</span>
+                            <span class="detail-value">${order.date}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">微信：</span>
+                            <span class="detail-value">${order.wechat}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">观演人：</span>
+                            <span class="detail-value">${order.visitors.length} 人</span>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            
+            previewContent.innerHTML = html;
+            document.getElementById('importPreviewModal').classList.add('active');
+        }
+        
+        function confirmImport() {
+            if (importPreviewData.length === 0) {
+                showToast('没有可导入的数据', 'warning');
+                return;
+            }
+            
+            concerts.push(...importPreviewData);
+            saveToLocalStorage();
+            
+            // 导入后跳转到最后一页
+            const totalItems = concerts.length;
+            totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            currentPage = totalPages;
+            
+            renderTable();
+            updateStats();
+            
+            showToast(`成功导入 ${importPreviewData.length} 个订单`, 'success');
+            
+            document.getElementById('importPreviewModal').classList.remove('active');
+            importPreviewData = [];
+            document.getElementById('importWordFile').value = '';
+        }
+        
+        // =============== 打印功能 ===============
+        function printOrder(order) {
+            const printWindow = window.open('', '_blank');
+            const printContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>订单打印 - ${order.orderNumber}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .header { text-align: center; margin-bottom: 30px; }
+                        .section { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+                        .label { font-weight: bold; width: 100px; display: inline-block; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+                        th { background-color: #f0f0f0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>演唱会订单信息</h1>
+                        <p>订单号：${order.orderNumber}</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>演出信息</h2>
+                        <p><span class="label">明星：</span>${order.star}</p>
+                        <p><span class="label">城市：</span>${order.city}</p>
+                        <p><span class="label">日期：</span>${order.date}</p>
+                        <p><span class="label">票面：</span>${order.ticketFace || '未填写'}</p>
+                        <p><span class="label">平台：</span>${order.platform || '未选择'}</p>
+                        <p><span class="label">代拍类型：</span>${order.agentType}</p>
+                        <p><span class="label">提交人微信：</span>${order.wechat}</p>
+                        <p><span class="label">状态：</span>${order.status === 'pending' ? '待核销' : '已核销'}</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h2>观演人信息 (${order.visitors.length}人)</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>身份证号码</th>
+                                    <th>手机号</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${order.visitors.map(visitor => `
+                                    <tr>
+                                        <td>${visitor.name}</td>
+                                        <td>${visitor.idNumber || '未填写'}</td>
+                                        <td>${visitor.phone || '未填写'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="section">
+                        <p><span class="label">提交时间：</span>${new Date(order.submitTime).toLocaleString('zh-CN')}</p>
+                        ${order.verifiedAt ? `<p><span class="label">核销时间：</span>${new Date(order.verifiedAt).toLocaleString('zh-CN')}</p>` : ''}
+                    </div>
+                    
+                    <script>
+                        window.onload = function() {
+                            window.print();
+                            setTimeout(function() {
+                                window.close();
+                            }, 1000);
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `;
+            
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+        }
+    </script>
+</body>
+</html>
